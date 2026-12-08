@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="快速查詢國內外輔具、長照、遠距醫療和智慧醫療展覽。">
+<title>照護展期一覽</title>
+<style>
+:root{font-family:Inter,system-ui,"Microsoft JhengHei",sans-serif;color:#261f3b;background:#faf8ff;line-height:1.55;--green:#594188;--dark:#342354;--line:#e4dcf1}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1072px;margin:auto;padding-inline:28px}
+.hero{background:#efe7ff;background-image:radial-gradient(ellipse at 95% -25%,#e4d4fc 0%,transparent 60%);color:#342354;padding:41px 0 72px}
+h1{margin:0 0 8px;font-size:clamp(38px,7vw,64px);letter-spacing:.025em;line-height:1.15}.hero p{margin:0;color:#5a496f;font-size:17px}
+.filters{margin-top:-39px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 8px 26px #3b205514}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}.fields label{display:grid;gap:6px;font-size:14px;font-weight:720}
+input,select,button{font:inherit}input,select{border:1px solid #b8a9cd;background:#fff;border-radius:9px;min-height:45px;padding:8px 11px;color:inherit;width:100%}
+select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#654c91 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,#654c91 50%,transparent 50%) right 12px center/5px 5px no-repeat}
+button{cursor:pointer}.chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{border:1px solid var(--line);background:#fff;color:var(--dark);padding:7px 14px;border-radius:30px;font-weight:700}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.reset{margin-left:auto;border:0;background:transparent;color:var(--green);text-decoration:underline;padding:8px}
+:focus-visible{outline:3px solid #7652b9;outline-offset:3px}
+.bar{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:25px 0 13px;flex-wrap:wrap}h2{font-size:24px;margin:0}.muted{color:#645875;font-size:14px}
+.card{display:grid;grid-template-columns:150px 1fr auto;gap:21px;align-items:center;padding:19px;background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:11px}
+.date{background:#f2ebff;color:#482e73;align-self:stretch;display:grid;place-content:center;text-align:center;border-radius:10px;padding:10px}.date b{font-size:18px}.date span{font-size:14px}
+h3{margin:6px 0 1px;font-size:20px;line-height:1.3}.place{margin:4px 0 0;color:#625575}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:#f6f1fc;color:#523777;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:650}.tag:first-child{background:#e9defa}
+.link{font-weight:720;border:1px solid #b7a2d4;color:var(--green);border-radius:8px;padding:8px 13px;text-decoration:none;white-space:nowrap;text-align:center}.link:hover{background:#f1e8fc}
+.empty{background:white;border:1px dashed #c5b1dc;padding:28px;border-radius:13px}.months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:13px}
+.month{border-radius:8px;border:1px solid var(--line);background:#faf7ff;color:var(--dark);padding:5px 2px;min-height:38px;font-size:14px;white-space:nowrap}
+.month[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.month-title{font-size:18px;font-weight:800;margin:22px 0 9px;color:var(--dark)}
+details{margin-top:12px}summary{font-size:14px;font-weight:720;color:var(--dark);cursor:pointer}
+.note{margin:5px 0 0;font-size:14px;color:#645875}
+.notice{margin:18px 0 32px;color:#645875;font-size:14px}
+@media(max-width:640px){.wrap{padding-inline:16px}.hero{padding-top:35px}.filters{padding:15px}.fields{grid-template-columns:1fr 1fr;gap:9px}.search{grid-column:1/-1}.chip{padding:7px 11px}.reset{margin-left:0}.card{grid-template-columns:1fr;gap:10px;padding:15px}.date{display:flex;justify-content:flex-start;align-items:center;gap:9px;padding:5px 10px}.link{justify-self:start}.bar{margin-top:19px}.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="wrap"><h1>照護展期一覽</h1><p>國內外輔具・長照・遠距醫療・智慧醫療展覽</p><p>2026/12/08 – 2027/12/31</p></div></section>
+<main class="wrap">
+<section class="filters" aria-label="篩選展覽">
+<div class="fields">
+<label class="search">關鍵字<input id="query" type="search" placeholder="例如：輪椅、照顧老人、視訊看診"></label>
+<label>地區<select id="region"><option value="">全部地區</option><option>國內</option><option>國外</option></select></label>
+<label>展覽時間<select id="period"><option value="all">全部狀態</option><option value="upcoming">即將舉行／展出中</option><option value="past">已結束</option><option value="pending">日期待公布</option></select></label>
+</div>
+<div class="chips" id="topics" role="group" aria-label="展覽主題"></div>
+<details open><summary>按月份查展</summary><div class="months" id="months" role="group" aria-label="月份"></div></details>
+</section>
+<div class="bar"><h2>展覽列表</h2><span class="muted" id="count" role="status">正在查詢展覽</span></div>
+<section id="results" aria-label="查詢結果"></section>
+<p class="notice" id="sync" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+const months = ['2026-12',...Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))];
+const labelMonth = value => value === 'pending' ? '日期待公布' : value.slice(0,4)+' 年 '+Number(value.slice(5))+' 月';
+const initial = /* INITIAL_CATALOG */ null;
+let events = initial?.events || [];
+let topic = '';
+let month = '';
+const node = (tag,text,className) => {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+};
+function buttons(container,choices,className,select) {
+  return choices.map(([value,label]) => {
+    const button = node('button',label,className);
+    button.type = 'button';
+    button.onclick = () => {select(value);render();};
+    $(container).append(button);
+    return {value,button};
+  });
+}
+const topicButtons = buttons('topics',[['','全部主題'],...['輔具','長照','遠距醫療','智慧醫療'].map(x=>[x,x])],'chip',value=>topic=value);
+const monthButtons = buttons('months',[['','全部月份'],...months.map(x=>[x,x === '2026-12' ? '2026 / 12' : Number(x.slice(5))+' 月']),['pending','待公布']],'month',value=>month=value);
+for (const {value,button} of monthButtons) if (value) button.setAttribute('aria-label',labelMonth(value));
+const reset = node('button','清除篩選','reset');
+reset.type = 'button';
+reset.onclick = () => {
+  $('query').value = $('region').value = topic = month = '';
+  $('period').value = 'all';
+  render();
+};
+$('topics').append(reset);
+for (const id of ['query','region','period']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => {
+  if (id === 'period' && $('period').value === 'pending') month = 'pending';
+  if (id === 'period' && ['upcoming','past'].includes($('period').value) && month === 'pending') month = '';
+  render();
+});
+$('months').addEventListener('click',() => {
+  const period = $('period');
+  if ((month && month !== 'pending' && period.value === 'pending') ||
+      (month === 'pending' && ['upcoming','past'].includes(period.value))) {
+    period.value = 'all';
+    render();
+  }
+});
+const aliases = {
+  '輔具':'復健 輪椅 電動輪椅 代步車 助行器 拐杖 無障礙 助聽器 義肢 移位 輔助科技 行動不便',
+  '長照':'長期照護 長期照顧 照顧老人 照顧長輩 長者 銀髮 高齡 養老 居家照顧 居家照護 安養 失智',
+  '遠距醫療':'視訊看診 在家看醫生 線上看病 線上看診 遠端看診 遠端照顧 遠距照護 手機看診 遠程醫療',
+  '智慧醫療':'醫療科技 AI看病 人工智慧 智慧醫院 數位健康 健康科技 醫療機器人 穿戴裝置 健康監測'
+};
+const normalize = value => value.normalize('NFKC').toLowerCase().replaceAll('臺','台').replaceAll('裏','裡')
+  .normalize('NFD').replace(/\p{M}/gu,'');
+function queryTerms(query) {
+  return normalize(query).replace(/我想找|想看看|想找|有沒有|哪裡有|有哪些|在哪裡|的展覽|的展|展覽嗎|相關展覽|相關|請問|幫我找|的活動/g,' ')
+    .replace(/(國內|國外|台灣|台北|日本|美國|德國|英國|中國|香港|新加坡|韓國|荷蘭|巴西|西班牙)(?=[\p{Script=Han}])/gu,'$1 ')
+    .replace(/[，、。！？?；;]+/g,' ').trim().split(/\s+/).filter(Boolean);
+}
+const showDate = value => value.replaceAll('-','/');
+function card(event) {
+  const result = node('article',null,'card');
+  const date = node('div',null,'date');
+  if (event.from) {
+    const short = value => value.slice(5).replace('-','/');
+    const last = event.to.slice(0,4) === event.from.slice(0,4) ? short(event.to) : showDate(event.to);
+    date.append(node('span',event.from.slice(0,4)),node('b',short(event.from)+' – '+last));
+  } else date.append(node('b','日期待公布'));
+  const details = node('div');
+  const tags = node('div',null,'tags');
+  tags.append(...[event.region,...event.topics].map(x=>node('span',x,'tag')));
+  if (event.from && event.from <= today && event.to >= today) tags.append(node('span','展出中','tag'));
+  if (event.to && event.to < today) tags.append(node('span','已結束','tag'));
+  details.append(tags,node('h3',event.name),node('p',event.city+(event.venue ? '｜'+event.venue : ''),'place'));
+  if (event.note) details.append(node('p',event.note,'note'));
+  const link = node('a',event.id === 'medica' ? '官方展期文件' : '主辦單位官網','link');
+  link.href = event.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  result.append(date,details,link);
+  return result;
+}
+function render() {
+  for (const [choices,current] of [[topicButtons,topic],[monthButtons,month]]) {
+    for (const chip of choices) chip.button.setAttribute('aria-pressed',String(current === chip.value));
+  }
+  const terms = queryTerms($('query').value);
+  const region = $('region').value;
+  const period = $('period').value;
+  const selected = events.filter(event => {
+    if (region && event.region !== region) return false;
+    if (topic && !event.topics.includes(topic)) return false;
+    if (period === 'past' && (!event.to || event.to >= today)) return false;
+    if (period === 'upcoming' && (!event.to || event.to < today)) return false;
+    if (period === 'pending' && event.from) return false;
+    if (month === 'pending' && event.from) return false;
+    if (month && month !== 'pending' && (!event.from || event.from.slice(0,7) > month || event.to.slice(0,7) < month)) return false;
+    const haystack = normalize([event.name,event.original,event.city,event.venue,event.region,
+      ...event.topics,...event.topics.map(x=>aliases[x]),event.from,event.to].join(' '));
+    return terms.every(term=>haystack.includes(term));
+  }).sort((a,b)=>(a.from || '9999').localeCompare(b.from || '9999'));
+  $('count').textContent = selected.length + ' 場展覽';
+  const groups = new Map();
+  for (const event of selected) {
+    const group = event.from ? (month || event.from.slice(0,7)) : 'pending';
+    if (!groups.has(group)) groups.set(group,[]);
+    groups.get(group).push(event);
+  }
+  const content = [];
+  for (const [group,listings] of groups) {
+    const section = node('section');
+    section.append(node('h3',labelMonth(group),'month-title'),...listings.map(card));
+    content.push(section);
+  }
+  $('results').replaceChildren(...(content.length ? content : [node('p','目前沒有符合條件的展覽。可清除篩選或改查其他月份。','empty')]));
+}
+function status(checkedAt) {
+  const stamp = checkedAt ? '最近檢查 '+new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'medium',timeStyle:'short'}).format(new Date(checkedAt))+'。' : '';
+  $('sync').textContent = '網站開啟時自動檢查已接入的官方來源。'+stamp+'展期與入場資訊以主辦單位為準。';
+}
+render();
+status(initial?.checkedAt);
+async function load(recheck = true) {
+  try {
+    const response = await fetch('/api/events');
+    if (!response.ok) return;
+    const update = await response.json();
+    events = update.events;
+    render();
+    status(update.checkedAt);
+    if (recheck && (!update.checkedAt || Date.now()-Date.parse(update.checkedAt)>=6*3600000)) setTimeout(()=>load(false),23000);
+  } catch {
+    status(null);
+  }
+}
+load();
+</script>
+</body>
+</html>

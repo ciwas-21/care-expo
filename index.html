@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="快速查詢國內外輔具、長照、遠距醫療和智慧醫療展覽。">
+<title>照護展期一覽</title>
+<style>
+:root{font-family:Inter,system-ui,"Microsoft JhengHei",sans-serif;color:#261f3b;background:#faf8ff;line-height:1.55;--green:#594188;--dark:#342354;--line:#e4dcf1}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1072px;margin:auto;padding-inline:28px}
+.hero{background:#efe7ff;background-image:radial-gradient(ellipse at 95% -25%,#e4d4fc 0%,transparent 60%);color:#342354;padding:41px 0 72px}
+h1{margin:0 0 8px;font-size:clamp(38px,7vw,64px);letter-spacing:.025em;line-height:1.15}.hero p{margin:0;color:#5a496f;font-size:17px}
+.filters{margin-top:-39px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 8px 26px #3b205514}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}.fields label{display:grid;gap:6px;font-size:14px;font-weight:720}
+input,select,button{font:inherit}input,select{border:1px solid #b8a9cd;background:#fff;border-radius:9px;min-height:45px;padding:8px 11px;color:inherit;width:100%}
+select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#654c91 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,#654c91 50%,transparent 50%) right 12px center/5px 5px no-repeat}
+button{cursor:pointer}.chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{border:1px solid var(--line);background:#fff;color:var(--dark);padding:7px 14px;border-radius:30px;font-weight:700}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.reset{margin-left:auto;border:0;background:transparent;color:var(--green);text-decoration:underline;padding:8px}
+:focus-visible{outline:3px solid #7652b9;outline-offset:3px}
+.bar{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:25px 0 13px;flex-wrap:wrap}h2{font-size:24px;margin:0}.muted{color:#645875;font-size:14px}
+.card{display:grid;grid-template-columns:150px 1fr auto;gap:21px;align-items:center;padding:19px;background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:11px}
+.date{background:#f2ebff;color:#482e73;align-self:stretch;display:grid;place-content:center;text-align:center;border-radius:10px;padding:10px}.date b{font-size:18px}.date span{font-size:14px}
+h3{margin:6px 0 1px;font-size:20px;line-height:1.3}.place{margin:4px 0 0;color:#625575}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:#f6f1fc;color:#523777;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:650}.tag:first-child{background:#e9defa}
+.link{font-weight:720;border:1px solid #b7a2d4;color:var(--green);border-radius:8px;padding:8px 13px;text-decoration:none;white-space:nowrap;text-align:center}.link:hover{background:#f1e8fc}
+.empty{background:white;border:1px dashed #c5b1dc;padding:28px;border-radius:13px}.months{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:13px}
+.month{border-radius:8px;border:1px solid var(--line);background:#faf7ff;color:var(--dark);padding:5px 2px;min-height:38px;font-size:14px;white-space:nowrap}
+.month[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.month-title{font-size:18px;font-weight:800;margin:22px 0 9px;color:var(--dark)}
+details{margin-top:12px}summary{font-size:14px;font-weight:720;color:var(--dark);cursor:pointer}
+.note{margin:5px 0 0;font-size:14px;color:#645875}
+.notice{margin:18px 0 32px;color:#645875;font-size:14px}
+@media(max-width:640px){.wrap{padding-inline:16px}.hero{padding-top:35px}.filters{padding:15px}.fields{grid-template-columns:1fr 1fr;gap:9px}.search{grid-column:1/-1}.chip{padding:7px 11px}.reset{margin-left:0}.card{grid-template-columns:1fr;gap:10px;padding:15px}.date{display:flex;justify-content:flex-start;align-items:center;gap:9px;padding:5px 10px}.link{justify-self:start}.bar{margin-top:19px}.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="wrap"><h1>照護展期一覽</h1><p>國內外輔具・長照・遠距醫療・智慧醫療展覽</p><p>2026/12/08 – 2027/12/31</p></div></section>
+<main class="wrap">
+<section class="filters" aria-label="篩選展覽">
+<div class="fields">
+<label class="search">關鍵字<input id="query" type="search" placeholder="例如：輪椅、照顧老人、視訊看診"></label>
+<label>地區<select id="region"><option value="">全部地區</option><option>國內</option><option>國外</option></select></label>
+<label>展覽時間<select id="period"><option value="all">全部狀態</option><option value="upcoming">即將舉行／展出中</option><option value="past">已結束</option><option value="pending">日期待公布</option></select></label>
+</div>
+<div class="chips" id="topics" role="group" aria-label="展覽主題"></div>
+<details open><summary>按月份查展</summary><div class="months" id="months" role="group" aria-label="月份"></div></details>
+</section>
+<div class="bar"><h2>展覽列表</h2><span class="muted" id="count" role="status">正在查詢展覽</span></div>
+<section id="results" aria-label="查詢結果"></section>
+<p class="notice" id="sync" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+const months = ['2026-12',...Array.from({length:12},(_,i)=>'2027-'+String(i+1).padStart(2,'0'))];
+const labelMonth = value => value === 'pending' ? '日期待公布' : value.slice(0,4)+' 年 '+Number(value.slice(5))+' 月';
+const initial = {"events":[{"id":"hk","name":"香港樂齡科技博覽","original":"GIES","city":"香港・灣仔","venue":"香港會議展覽中心","topics":["輔具","長照","智慧醫療"],"from":"2026-12-17","to":"2026-12-20","url":"https://www.gies.hk/en","format":"reverse","anchor":"Expo:","region":"國外"},{"id":"ces","name":"CES 數位健康專區","original":"CES Digital Health","city":"美國・拉斯維加斯","venue":"Venetian Expo","topics":["智慧醫療","遠距醫療"],"from":"2027-01-06","to":"2027-01-09","url":"https://www.ces.tech/plan-your-visit/dates-and-hours","region":"國外"},{"id":"ability-la","name":"Abilities Expo 洛杉磯輔具展","original":"Los Angeles","city":"美國・長灘","venue":"Long Beach Convention Center","topics":["輔具"],"from":"2027-01-14","to":"2027-01-16","url":"https://www.abilities.com/","format":"english","anchor":"Los Angeles","region":"國外"},{"id":"atia","name":"ATIA 輔助科技展","original":"Assistive Technology Industry Association","city":"美國・奧蘭多","venue":"Orlando World Center Marriott","topics":["輔具"],"from":"2027-01-22","to":"2027-01-24","url":"https://www.atia.org/exhibitor-schedule/","region":"國外"},{"id":"whx-dubai","name":"WHX 杜拜世界健康博覽會","original":"Arab Health","city":"阿聯・杜拜","venue":"Dubai Exhibition Centre","topics":["智慧醫療"],"from":"2027-01-25","to":"2027-01-28","url":"https://www.worldhealthexpo.com/","format":"reverse","anchor":"WHX Dubai","region":"國外"},{"id":"whx-tech","name":"WHX Tech 杜拜智慧醫療科技展","original":"World Health Expo Tech","city":"阿聯・杜拜","venue":"Dubai World Trade Centre","topics":["智慧醫療","遠距醫療"],"from":"2027-01-26","to":"2027-01-28","url":"https://www.worldhealthexpo.com/events/healthcare/tech/attend/attendee-resource-centre/","format":"reverse","anchor":"takes place from","region":"國外"},{"id":"csun","name":"CSUN 輔助科技大會暨展覽","original":"CSUN Assistive Technology Conference","city":"美國・安納罕","venue":"Anaheim Marriott","topics":["輔具"],"from":"2027-03-08","to":"2027-03-12","url":"https://w2.csun.edu/cod/conference/agenda","format":"english","anchor":"scheduled from","note":"含展覽的大會期間","region":"國外"},{"id":"vive","name":"ViVE 數位醫療展","original":"ViVE","city":"美國・納許維爾","venue":"Nashville","topics":["智慧醫療","遠距醫療"],"from":"2027-03-14","to":"2027-03-17","url":"https://hlth.com/events/vive","format":"english","anchor":"MARCH","region":"國外"},{"id":"rewired","name":"Digital Health Rewired 數位健康展","original":"Rewired","city":"英國・伯明罕","venue":"NEC Birmingham","topics":["智慧醫療","遠距醫療"],"from":"2027-03-16","to":"2027-03-17","url":"https://digitalhealthrewired.com/blogs/registration-opens-digital-health-rewired-2027","format":"reverse","anchor":"take place on","region":"國外"},{"id":"scse","name":"智慧城市展｜大健康城市展區","original":"Smart City Summit & Expo","city":"臺灣・台北","venue":"台北南港展覽館 2 館","topics":["智慧醫療","長照"],"from":"2027-03-16","to":"2027-03-19","url":"https://smartcity.org.tw/vendor.php?k=AI_EHC","format":"taiwan","anchor":"DATE","region":"國內"},{"id":"naidex","name":"Naidex 無障礙生活暨輔具展","original":"Naidex","city":"英國・伯明罕","venue":"NEC Birmingham","topics":["輔具"],"from":"2027-03-23","to":"2027-03-24","url":"https://www.naidex.co.uk/news-article/registration-now-open-for-naidex-2027-brand-new-neurodiversity-theatre-and-practical-ot-cpd-workshops-announced","format":"reverse","anchor":"taking place on","region":"國外"},{"id":"himss","name":"HIMSS 全球醫療資訊科技展","original":"HIMSS Global Health Conference & Exhibition","city":"美國・芝加哥","venue":"McCormick Place","topics":["智慧醫療","遠距醫療"],"from":"2027-04-06","to":"2027-04-08","url":"https://www.himssconference.com/","format":"himss","region":"國外"},{"id":"cmef","name":"CMEF 中國國際醫療器械博覽會｜春季","original":"China International Medical Equipment Fair","city":"中國・上海","venue":"國家會展中心（上海）","topics":["智慧醫療","輔具"],"from":"2027-04-07","to":"2027-04-10","url":"https://www.cmef.com.cn/en/Information?cid=92","format":"reverse","anchor":"BEIJING","region":"國外"},{"id":"dmea","name":"DMEA 數位醫療展","original":"DMEA Connecting Digital Health","city":"德國・慕尼黑","venue":"Messe München","topics":["遠距醫療","智慧醫療"],"from":"2027-04-13","to":"2027-04-15","url":"https://dmea.de/en/trade-fair/plan-your-visit/faq/","format":"english","region":"國外"},{"id":"carex","name":"care:xpo 長照專業展","original":"ALTENPFLEGE","city":"德國・紐倫堡","venue":"NürnbergMesse","topics":["長照","輔具","智慧醫療"],"from":"2027-04-20","to":"2027-04-22","url":"https://www.care-xpo.de/en/faq","format":"daily","anchor":"Opening times care:xpo","region":"國外"},{"id":"barrier","name":"大阪無障礙暨高齡照護展","original":"Barrier Free バリアフリー","city":"日本・大阪","venue":"INTEX Osaka","topics":["輔具","長照"],"from":"2027-04-21","to":"2027-04-23","url":"https://www.tvoe.co.jp/bmk/outline/","format":"cjk","anchor":"会期","region":"國外"},{"id":"ability-ny","name":"Abilities Expo 紐約都會區輔具展","original":"New York Metro","city":"美國・愛迪生","venue":"New Jersey Convention Center","topics":["輔具"],"from":"2027-04-30","to":"2027-05-02","url":"https://www.abilities.com/","format":"english","anchor":"New York Metro","region":"國外"},{"id":"atlife","name":"ATLife 臺灣輔具暨長期照護大展","original":"ATLife","city":"臺灣・台北","venue":"台北南港展覽館 1 館 1 樓","topics":["輔具","長照","智慧醫療"],"from":"2027-05-13","to":"2027-05-16","url":"https://www.chanchao.com.tw/ATLife/index.asp","format":"taiwan","anchor":"展覽日期","region":"國內"},{"id":"hospitalar","name":"Hospitalar 聖保羅國際醫療展","original":"Hospitalar","city":"巴西・聖保羅","venue":"São Paulo Expo","topics":["智慧醫療"],"from":"2027-05-18","to":"2027-05-21","url":"https://www.hospitalar.com/en/faq/","format":"english","anchor":"scheduled to take place from","region":"國外"},{"id":"tokyo","name":"Medical Japan 東京醫療暨高齡照護展","original":"Medical Japan Tokyo","city":"日本・東京","venue":"Tokyo Big Sight","topics":["智慧醫療","長照","輔具"],"from":"2027-05-26","to":"2027-05-28","url":"https://www.medical-jpn.jp/tokyo/en-gb/about.html","format":"english","anchor":"[Dates]","region":"國外"},{"id":"himss-eu","name":"HIMSS 歐洲醫療資訊大會暨展覽","original":"HIMSS European Health Conference & Exhibition","city":"西班牙・巴塞隆納","venue":"","topics":["智慧醫療","遠距醫療"],"from":"2027-06-08","to":"2027-06-10","url":"https://www.himss.org/news-center/call-for-proposals-opens-for-himss27-europe","format":"reverse","anchor":"taking place","region":"國外"},{"id":"chinaaid","name":"CHINA AID 上海國際養老輔具展","original":"CHINA AID","city":"中國・上海","venue":"上海新國際博覽中心","topics":["輔具","長照"],"from":"2027-06-10","to":"2027-06-12","url":"https://www.china-aid.com/guidebook","format":"cjk","anchor":"AID 2027","region":"國外"},{"id":"ability-chicago","name":"Abilities Expo 芝加哥輔具展","original":"Chicago","city":"美國・紹姆堡","venue":"Renaissance Schaumburg Convention Center","topics":["輔具"],"from":"2027-06-11","to":"2027-06-13","url":"https://www.abilities.com/","format":"english","anchor":"Chicago","region":"國外"},{"id":"whx-miami","name":"WHX 邁阿密世界健康博覽會","original":"FIME World Health Expo","city":"美國・邁阿密海灘","venue":"Miami Beach Convention Center","topics":["智慧醫療"],"from":"2027-06-16","to":"2027-06-18","url":"https://www.worldhealthexpo.com/","format":"reverse","anchor":"WHX Miami","region":"國外"},{"id":"hlth-eu","name":"HLTH Europe 歐洲醫療創新展","original":"HLTH Europe","city":"荷蘭・阿姆斯特丹","venue":"RAI Amsterdam","topics":["智慧醫療","遠距醫療"],"from":"2027-06-21","to":"2027-06-24","url":"https://hlth.com/events/europe/agenda-at-a-glance","format":"reverse","anchor":"HLTH Europe is held","note":"含展覽的大會期間","region":"國外"},{"id":"medicaltw","name":"台灣國際醫療暨健康照護展","original":"Medical Taiwan","city":"臺灣・台北","venue":"台北南港展覽館 1 館","topics":["輔具","長照","智慧醫療"],"from":"2027-07-08","to":"2027-07-10","url":"https://www.medicaltaiwan.com.tw/en/menu/0EF1E4A5718E118DD0636733C6861689/info.html","format":"ymd","anchor":"Show Dates and Hours","region":"國內"},{"id":"bio","name":"亞洲生技大展｜醫療科技相關展區","original":"BIO Asia Taiwan","city":"臺灣・台北","venue":"台北南港展覽館","topics":["智慧醫療"],"from":"2027-07-28","to":"2027-07-31","url":"https://expo.bioasiataiwan.com/en/","format":"english","anchor":"exhibition opening","region":"國內"},{"id":"ability-houston","name":"Abilities Expo 休士頓輔具展","original":"Houston","city":"美國・休士頓","venue":"NRG Center Hall E","topics":["輔具"],"from":"2027-08-06","to":"2027-08-08","url":"https://www.abilities.com/","format":"english","anchor":"Houston","region":"國外"},{"id":"ability-phoenix","name":"Abilities Expo 鳳凰城輔具展","original":"Phoenix","city":"美國・斯科茨代爾","venue":"WestWorld of Scottsdale","topics":["輔具"],"from":"2027-09-10","to":"2027-09-12","url":"https://www.abilities.com/","format":"english","anchor":"Phoenix","region":"國外"},{"id":"rehacare","name":"REHACARE 國際復健照護展","original":"REHACARE International","city":"德國・杜塞道夫","venue":"Messe Düsseldorf","topics":["輔具","長照"],"from":"2027-09-15","to":"2027-09-18","url":"https://www.rehacare.com/en/At_a_glance","format":"reverse","region":"國外"},{"id":"osaka","name":"Medical Japan 大阪醫療暨高齡照護展","original":"Medical Japan Osaka","city":"日本・大阪","venue":"INTEX Osaka","topics":["智慧醫療","長照","輔具"],"from":"2027-09-29","to":"2027-10-01","url":"https://www.medical-jpn.jp/osaka/en-gb/about.html","format":"english","anchor":"[Dates]","region":"國外"},{"id":"cares","name":"台北國際照顧博覽會","original":"Cares Expo Taipei","city":"臺灣・台北","venue":"台北南港展覽館 1 館 4 樓","topics":["長照","輔具"],"from":"2027-09-30","to":"2027-10-02","url":"https://caresexpo.com/zh-tw","format":"taiwan","region":"國內"},{"id":"ability-orlando","name":"Abilities Expo 奧蘭多輔具展","original":"Orlando","city":"美國・奧蘭多","venue":"OHP Events Center","topics":["輔具"],"from":"2027-10-08","to":"2027-10-10","url":"https://www.abilities.com/","format":"english","anchor":"Orlando","region":"國外"},{"id":"hcr","name":"H.C.R. 東京居家照護暨復健展","original":"International Home Care and Rehabilitation Exhibition","city":"日本・東京","venue":"","topics":["輔具","長照"],"from":"2027-10-13","to":"2027-10-15","url":"https://hcr.or.jp/en/exhibitors/","format":"english","anchor":"Dates:","region":"國外"},{"id":"hlth-us","name":"HLTH USA 美國醫療創新展","original":"HLTH USA","city":"美國・拉斯維加斯","venue":"The Venetian Expo Center","topics":["智慧醫療","遠距醫療"],"from":"2027-10-17","to":"2027-10-20","url":"https://hlth.com/events/usa/","format":"english","region":"國外"},{"id":"medica","name":"MEDICA 德國國際醫療展","original":"MEDICA","city":"德國・杜塞道夫","venue":"Messe Düsseldorf","topics":["智慧醫療","遠距醫療","輔具"],"from":"2027-11-15","to":"2027-11-18","url":"https://www.medica-tradefair.com/cgi-bin/md_medica/lib/pub/object/downloadfile.cgi/2027_MEDICA_C_EN.pdf?lang=2&oid=155141&ticket=g_u_e_s_t#page=2","format":"","anchor":"","note":"官方展商文件公告","region":"國外"},{"id":"healthtw","name":"台灣醫療科技展","original":"Healthcare+ Expo Taiwan","city":"臺灣・台北","venue":"","topics":["智慧醫療","遠距醫療"],"from":"","to":"","url":"https://expo.taiwan-healthcare.org/zh/","format":"taiwan","anchor":"","note":"主辦官網尚待確認 2027 展期","region":"國內"}],"checkedAt":null};
+let events = initial?.events || [];
+let topic = '';
+let month = '';
+const node = (tag,text,className) => {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+};
+function buttons(container,choices,className,select) {
+  return choices.map(([value,label]) => {
+    const button = node('button',label,className);
+    button.type = 'button';
+    button.onclick = () => {select(value);render();};
+    $(container).append(button);
+    return {value,button};
+  });
+}
+const topicButtons = buttons('topics',[['','全部主題'],...['輔具','長照','遠距醫療','智慧醫療'].map(x=>[x,x])],'chip',value=>topic=value);
+const monthButtons = buttons('months',[['','全部月份'],...months.map(x=>[x,x === '2026-12' ? '2026 / 12' : Number(x.slice(5))+' 月']),['pending','待公布']],'month',value=>month=value);
+for (const {value,button} of monthButtons) if (value) button.setAttribute('aria-label',labelMonth(value));
+const reset = node('button','清除篩選','reset');
+reset.type = 'button';
+reset.onclick = () => {
+  $('query').value = $('region').value = topic = month = '';
+  $('period').value = 'all';
+  render();
+};
+$('topics').append(reset);
+for (const id of ['query','region','period']) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => {
+  if (id === 'period' && $('period').value === 'pending') month = 'pending';
+  if (id === 'period' && ['upcoming','past'].includes($('period').value) && month === 'pending') month = '';
+  render();
+});
+$('months').addEventListener('click',() => {
+  const period = $('period');
+  if ((month && month !== 'pending' && period.value === 'pending') ||
+      (month === 'pending' && ['upcoming','past'].includes(period.value))) {
+    period.value = 'all';
+    render();
+  }
+});
+const aliases = {
+  '輔具':'復健 輪椅 電動輪椅 代步車 助行器 拐杖 無障礙 助聽器 義肢 移位 輔助科技 行動不便',
+  '長照':'長期照護 長期照顧 照顧老人 照顧長輩 長者 銀髮 高齡 養老 居家照顧 居家照護 安養 失智',
+  '遠距醫療':'視訊看診 在家看醫生 線上看病 線上看診 遠端看診 遠端照顧 遠距照護 手機看診 遠程醫療',
+  '智慧醫療':'醫療科技 AI看病 人工智慧 智慧醫院 數位健康 健康科技 醫療機器人 穿戴裝置 健康監測'
+};
+const normalize = value => value.normalize('NFKC').toLowerCase().replaceAll('臺','台').replaceAll('裏','裡')
+  .normalize('NFD').replace(/\p{M}/gu,'');
+function queryTerms(query) {
+  return normalize(query).replace(/我想找|想看看|想找|有沒有|哪裡有|有哪些|在哪裡|的展覽|的展|展覽嗎|相關展覽|相關|請問|幫我找|的活動/g,' ')
+    .replace(/(國內|國外|台灣|台北|日本|美國|德國|英國|中國|香港|新加坡|韓國|荷蘭|巴西|西班牙)(?=[\p{Script=Han}])/gu,'$1 ')
+    .replace(/[，、。！？?；;]+/g,' ').trim().split(/\s+/).filter(Boolean);
+}
+const showDate = value => value.replaceAll('-','/');
+function card(event) {
+  const result = node('article',null,'card');
+  const date = node('div',null,'date');
+  if (event.from) {
+    const short = value => value.slice(5).replace('-','/');
+    const last = event.to.slice(0,4) === event.from.slice(0,4) ? short(event.to) : showDate(event.to);
+    date.append(node('span',event.from.slice(0,4)),node('b',short(event.from)+' – '+last));
+  } else date.append(node('b','日期待公布'));
+  const details = node('div');
+  const tags = node('div',null,'tags');
+  tags.append(...[event.region,...event.topics].map(x=>node('span',x,'tag')));
+  if (event.from && event.from <= today && event.to >= today) tags.append(node('span','展出中','tag'));
+  if (event.to && event.to < today) tags.append(node('span','已結束','tag'));
+  details.append(tags,node('h3',event.name),node('p',event.city+(event.venue ? '｜'+event.venue : ''),'place'));
+  if (event.note) details.append(node('p',event.note,'note'));
+  const link = node('a',event.id === 'medica' ? '官方展期文件' : '主辦單位官網','link');
+  link.href = event.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  result.append(date,details,link);
+  return result;
+}
+function render() {
+  for (const [choices,current] of [[topicButtons,topic],[monthButtons,month]]) {
+    for (const chip of choices) chip.button.setAttribute('aria-pressed',String(current === chip.value));
+  }
+  const terms = queryTerms($('query').value);
+  const region = $('region').value;
+  const period = $('period').value;
+  const selected = events.filter(event => {
+    if (region && event.region !== region) return false;
+    if (topic && !event.topics.includes(topic)) return false;
+    if (period === 'past' && (!event.to || event.to >= today)) return false;
+    if (period === 'upcoming' && (!event.to || event.to < today)) return false;
+    if (period === 'pending' && event.from) return false;
+    if (month === 'pending' && event.from) return false;
+    if (month && month !== 'pending' && (!event.from || event.from.slice(0,7) > month || event.to.slice(0,7) < month)) return false;
+    const haystack = normalize([event.name,event.original,event.city,event.venue,event.region,
+      ...event.topics,...event.topics.map(x=>aliases[x]),event.from,event.to].join(' '));
+    return terms.every(term=>haystack.includes(term));
+  }).sort((a,b)=>(a.from || '9999').localeCompare(b.from || '9999'));
+  $('count').textContent = selected.length + ' 場展覽';
+  const groups = new Map();
+  for (const event of selected) {
+    const group = event.from ? (month || event.from.slice(0,7)) : 'pending';
+    if (!groups.has(group)) groups.set(group,[]);
+    groups.get(group).push(event);
+  }
+  const content = [];
+  for (const [group,listings] of groups) {
+    const section = node('section');
+    section.append(node('h3',labelMonth(group),'month-title'),...listings.map(card));
+    content.push(section);
+  }
+  $('results').replaceChildren(...(content.length ? content : [node('p','目前沒有符合條件的展覽。可清除篩選或改查其他月份。','empty')]));
+}
+function status(checkedAt) {
+  const stamp = checkedAt ? '最近檢查 '+new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'medium',timeStyle:'short'}).format(new Date(checkedAt))+'。' : '';
+  $('sync').textContent = '已接入的官方來源由 GitHub Actions 定期檢查。'+stamp+'展期與入場資訊以主辦單位為準。';
+}
+render();
+status(initial?.checkedAt);
+async function load(recheck = true) {
+  try {
+    const response = await fetch('/api/events');
+    if (!response.ok) return;
+    const update = await response.json();
+    events = update.events;
+    render();
+    status(update.checkedAt);
+    if (recheck && (!update.checkedAt || Date.now()-Date.parse(update.checkedAt)>=6*3600000)) setTimeout(()=>load(false),23000);
+  } catch {
+    status(null);
+  }
+}
+</script>
+</body>
+</html>

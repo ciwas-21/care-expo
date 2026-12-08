@@ -1,0 +1,37 @@
+hk|香港樂齡科技博覽|GIES|香港・灣仔|香港會議展覽中心|輔具 長照 智慧醫療|2026-12-17|2026-12-20|https://www.gies.hk/en|reverse|Expo:
+ces|CES 數位健康專區|CES Digital Health|美國・拉斯維加斯|Venetian Expo|智慧醫療 遠距醫療|2027-01-06|2027-01-09|https://www.ces.tech/plan-your-visit/dates-and-hours
+ability-la|Abilities Expo 洛杉磯輔具展|Los Angeles|美國・長灘|Long Beach Convention Center|輔具|2027-01-14|2027-01-16|https://www.abilities.com/|english|Los Angeles
+atia|ATIA 輔助科技展|Assistive Technology Industry Association|美國・奧蘭多|Orlando World Center Marriott|輔具|2027-01-22|2027-01-24|https://www.atia.org/exhibitor-schedule/
+whx-dubai|WHX 杜拜世界健康博覽會|Arab Health|阿聯・杜拜|Dubai Exhibition Centre|智慧醫療|2027-01-25|2027-01-28|https://www.worldhealthexpo.com/|reverse|WHX Dubai
+whx-tech|WHX Tech 杜拜智慧醫療科技展|World Health Expo Tech|阿聯・杜拜|Dubai World Trade Centre|智慧醫療 遠距醫療|2027-01-26|2027-01-28|https://www.worldhealthexpo.com/events/healthcare/tech/attend/attendee-resource-centre/|reverse|takes place from
+csun|CSUN 輔助科技大會暨展覽|CSUN Assistive Technology Conference|美國・安納罕|Anaheim Marriott|輔具|2027-03-08|2027-03-12|https://w2.csun.edu/cod/conference/agenda|english|scheduled from|含展覽的大會期間
+vive|ViVE 數位醫療展|ViVE|美國・納許維爾|Nashville|智慧醫療 遠距醫療|2027-03-14|2027-03-17|https://hlth.com/events/vive|english|MARCH
+rewired|Digital Health Rewired 數位健康展|Rewired|英國・伯明罕|NEC Birmingham|智慧醫療 遠距醫療|2027-03-16|2027-03-17|https://digitalhealthrewired.com/blogs/registration-opens-digital-health-rewired-2027|reverse|take place on
+scse|智慧城市展｜大健康城市展區|Smart City Summit & Expo|臺灣・台北|台北南港展覽館 2 館|智慧醫療 長照|2027-03-16|2027-03-19|https://smartcity.org.tw/vendor.php?k=AI_EHC|taiwan|DATE
+naidex|Naidex 無障礙生活暨輔具展|Naidex|英國・伯明罕|NEC Birmingham|輔具|2027-03-23|2027-03-24|https://www.naidex.co.uk/news-article/registration-now-open-for-naidex-2027-brand-new-neurodiversity-theatre-and-practical-ot-cpd-workshops-announced|reverse|taking place on
+himss|HIMSS 全球醫療資訊科技展|HIMSS Global Health Conference & Exhibition|美國・芝加哥|McCormick Place|智慧醫療 遠距醫療|2027-04-06|2027-04-08|https://www.himssconference.com/|himss
+cmef|CMEF 中國國際醫療器械博覽會｜春季|China International Medical Equipment Fair|中國・上海|國家會展中心（上海）|智慧醫療 輔具|2027-04-07|2027-04-10|https://www.cmef.com.cn/en/Information?cid=92|reverse|BEIJING
+dmea|DMEA 數位醫療展|DMEA Connecting Digital Health|德國・慕尼黑|Messe München|遠距醫療 智慧醫療|2027-04-13|2027-04-15|https://dmea.de/en/trade-fair/plan-your-visit/faq/|english
+carex|care:xpo 長照專業展|ALTENPFLEGE|德國・紐倫堡|NürnbergMesse|長照 輔具 智慧醫療|2027-04-20|2027-04-22|https://www.care-xpo.de/en/faq|daily|Opening times care:xpo
+barrier|大阪無障礙暨高齡照護展|Barrier Free バリアフリー|日本・大阪|INTEX Osaka|輔具 長照|2027-04-21|2027-04-23|https://www.tvoe.co.jp/bmk/outline/|cjk|会期
+ability-ny|Abilities Expo 紐約都會區輔具展|New York Metro|美國・愛迪生|New Jersey Convention Center|輔具|2027-04-30|2027-05-02|https://www.abilities.com/|english|New York Metro
+atlife|ATLife 臺灣輔具暨長期照護大展|ATLife|臺灣・台北|台北南港展覽館 1 館 1 樓|輔具 長照 智慧醫療|2027-05-13|2027-05-16|https://www.chanchao.com.tw/ATLife/index.asp|taiwan|展覽日期
+hospitalar|Hospitalar 聖保羅國際醫療展|Hospitalar|巴西・聖保羅|São Paulo Expo|智慧醫療|2027-05-18|2027-05-21|https://www.hospitalar.com/en/faq/|english|scheduled to take place from
+tokyo|Medical Japan 東京醫療暨高齡照護展|Medical Japan Tokyo|日本・東京|Tokyo Big Sight|智慧醫療 長照 輔具|2027-05-26|2027-05-28|https://www.medical-jpn.jp/tokyo/en-gb/about.html|english|[Dates]
+himss-eu|HIMSS 歐洲醫療資訊大會暨展覽|HIMSS European Health Conference & Exhibition|西班牙・巴塞隆納||智慧醫療 遠距醫療|2027-06-08|2027-06-10|https://www.himss.org/news-center/call-for-proposals-opens-for-himss27-europe|reverse|taking place
+chinaaid|CHINA AID 上海國際養老輔具展|CHINA AID|中國・上海|上海新國際博覽中心|輔具 長照|2027-06-10|2027-06-12|https://www.china-aid.com/guidebook|cjk|AID 2027
+ability-chicago|Abilities Expo 芝加哥輔具展|Chicago|美國・紹姆堡|Renaissance Schaumburg Convention Center|輔具|2027-06-11|2027-06-13|https://www.abilities.com/|english|Chicago
+whx-miami|WHX 邁阿密世界健康博覽會|FIME World Health Expo|美國・邁阿密海灘|Miami Beach Convention Center|智慧醫療|2027-06-16|2027-06-18|https://www.worldhealthexpo.com/|reverse|WHX Miami
+hlth-eu|HLTH Europe 歐洲醫療創新展|HLTH Europe|荷蘭・阿姆斯特丹|RAI Amsterdam|智慧醫療 遠距醫療|2027-06-21|2027-06-24|https://hlth.com/events/europe/agenda-at-a-glance|reverse|HLTH Europe is held|含展覽的大會期間
+medicaltw|台灣國際醫療暨健康照護展|Medical Taiwan|臺灣・台北|台北南港展覽館 1 館|輔具 長照 智慧醫療|2027-07-08|2027-07-10|https://www.medicaltaiwan.com.tw/en/menu/0EF1E4A5718E118DD0636733C6861689/info.html|ymd|Show Dates and Hours
+bio|亞洲生技大展｜醫療科技相關展區|BIO Asia Taiwan|臺灣・台北|台北南港展覽館|智慧醫療|2027-07-28|2027-07-31|https://expo.bioasiataiwan.com/en/|english|exhibition opening
+ability-houston|Abilities Expo 休士頓輔具展|Houston|美國・休士頓|NRG Center Hall E|輔具|2027-08-06|2027-08-08|https://www.abilities.com/|english|Houston
+ability-phoenix|Abilities Expo 鳳凰城輔具展|Phoenix|美國・斯科茨代爾|WestWorld of Scottsdale|輔具|2027-09-10|2027-09-12|https://www.abilities.com/|english|Phoenix
+rehacare|REHACARE 國際復健照護展|REHACARE International|德國・杜塞道夫|Messe Düsseldorf|輔具 長照|2027-09-15|2027-09-18|https://www.rehacare.com/en/At_a_glance|reverse
+osaka|Medical Japan 大阪醫療暨高齡照護展|Medical Japan Osaka|日本・大阪|INTEX Osaka|智慧醫療 長照 輔具|2027-09-29|2027-10-01|https://www.medical-jpn.jp/osaka/en-gb/about.html|english|[Dates]
+cares|台北國際照顧博覽會|Cares Expo Taipei|臺灣・台北|台北南港展覽館 1 館 4 樓|長照 輔具|2027-09-30|2027-10-02|https://caresexpo.com/zh-tw|taiwan
+ability-orlando|Abilities Expo 奧蘭多輔具展|Orlando|美國・奧蘭多|OHP Events Center|輔具|2027-10-08|2027-10-10|https://www.abilities.com/|english|Orlando
+hcr|H.C.R. 東京居家照護暨復健展|International Home Care and Rehabilitation Exhibition|日本・東京||輔具 長照|2027-10-13|2027-10-15|https://hcr.or.jp/en/exhibitors/|english|Dates:
+hlth-us|HLTH USA 美國醫療創新展|HLTH USA|美國・拉斯維加斯|The Venetian Expo Center|智慧醫療 遠距醫療|2027-10-17|2027-10-20|https://hlth.com/events/usa/|english
+medica|MEDICA 德國國際醫療展|MEDICA|德國・杜塞道夫|Messe Düsseldorf|智慧醫療 遠距醫療 輔具|2027-11-15|2027-11-18|https://www.medica-tradefair.com/cgi-bin/md_medica/lib/pub/object/downloadfile.cgi/2027_MEDICA_C_EN.pdf?lang=2&oid=155141&ticket=g_u_e_s_t#page=2|||官方展商文件公告
+healthtw|台灣醫療科技展|Healthcare+ Expo Taiwan|臺灣・台北||智慧醫療 遠距醫療|||https://expo.taiwan-healthcare.org/zh/|taiwan||主辦官網尚待確認 2027 展期
