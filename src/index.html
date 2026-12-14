@@ -28,12 +28,97 @@ h4{font-size:17px;margin:0}.place,.note{font-size:14px;color:var(--muted);margin
 .tag{font-size:12px;padding:2px 6px;background:#f4eff9;border-radius:5px}.state{background:#e9dcfa;color:#43246c;font-weight:700}
 .link{font-size:14px;color:#583c86;white-space:nowrap}.empty{padding:22px 0;color:var(--muted)}:focus-visible{outline:2px solid #7652b9;outline-offset:2px}
 @media(max-width:740px){.wrap{width:calc(100% - 24px)}.hero .wrap{padding:13px 0 20px;flex-direction:column;gap:8px}.update{order:-1;align-self:flex-end}.update strong{display:inline;margin-right:5px}main.wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}.navigator{position:static;padding:10px}.months{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:4px}.fields{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.card{grid-template-columns:92px 1fr}.link{grid-column:2}.date b{font-size:12px}}
+
+.spider-guest{position:relative;flex:0 0 86px;width:86px;height:80px;pointer-events:none}
+.spider-guest svg{position:absolute;width:86px;height:105px;top:-24px;left:0;overflow:visible;animation:spider-drop 1.25s cubic-bezier(.24,.8,.35,1) both}
+.spider-wave{transform-origin:66px 59px;animation:spider-wave .34s ease-in-out 1.2s 4 alternate}
+@keyframes spider-drop{0%{transform:translateY(-55px);opacity:0}68%{transform:translateY(6px);opacity:1}100%{transform:translateY(0)}}
+@keyframes spider-wave{to{transform:rotate(-19deg)}}
+@media(max-width:740px){.hero .wrap{position:relative}.hero .wrap>div:first-child{padding-right:67px}.spider-guest{position:absolute;right:0;bottom:9px;width:56px;height:66px}.spider-guest svg{width:56px;height:73px;top:0}}
+@media(prefers-reduced-motion:reduce){.spider-guest svg,.spider-wave{animation:none}}
+
+:root{background:#fff5f9;--ink:#352452;--soft:#fce7f2;--line:#ead5e5;--muted:#6a5365}
+.hero{background:radial-gradient(circle at 14% 0,#ffdae9,transparent 48%),linear-gradient(112deg,#fff2f7,#ebebff 75%,#e5ecff)}
+.hero .wrap{position:relative}.spider-guest{margin-left:auto}
+.greet{font:inherit;display:block;margin-left:auto;border:1px solid #c9b6df!important;border-radius:99px;padding:4px 10px!important;background:white!important;text-decoration:none!important}
+.board,.navigator{box-shadow:0 8px 24px #5b32640a}.month-title{background:linear-gradient(90deg,#fce3ee,#eeeaff)}
+button[aria-pressed=true]{background:#4b4691}.state{background:#fce1ec;color:#7b234f}
+.expo-open{padding:6px 10px;border:1px solid #dcc9df;border-radius:8px;background:#fff6fa;color:#543466;white-space:nowrap;font-size:14px}
+.expo-open:hover,.greet:hover{background:#ffe1ee!important}
+.expo-dialog{width:min(510px,calc(100% - 30px));max-height:calc(100dvh - 30px);padding:clamp(18px,5vw,34px);border:2px solid #f0c9e1;border-radius:24px;text-align:center;color:#352452;background:radial-gradient(circle at 15% 13%,#ffdae9,transparent 46%),linear-gradient(140deg,#fff9fc,#efebff);box-shadow:0 20px 65px #2c1c4559;overflow:auto}
+.expo-dialog[open]{animation:welcome-pop .36s ease both}.expo-dialog::backdrop{background:#27213e88}
+.dialog-close{position:absolute;top:10px;right:12px;width:36px;height:36px;background:#fff;border:1px solid #e5cade;border-radius:50%;font-size:23px;line-height:1}
+.expo-dialog h2{font-size:clamp(21px,5vw,30px);margin:6px 0 12px}.expo-dialog p+p{margin-top:8px}.dialog-copy{margin:12px auto;color:#644b65}.dialog-copy p{line-height:1.6}
+.duo{display:flex;align-items:center;justify-content:center;gap:12px;min-height:91px;margin-block:4px}
+.duo svg{width:85px;height:95px;overflow:visible;filter:drop-shadow(0 4px 2px #4b264127)}
+.duo svg:first-child{animation:duo-bob .7s .1s ease-in-out 2 alternate}.duo svg:nth-child(2){animation:duo-bob .7s .3s ease-in-out 2 alternate}
+.dialog-action{display:inline-block;background:#514397;color:white;padding:10px 22px;border:0;border-radius:99px;text-decoration:none;margin-top:9px;font-weight:700}
+@keyframes welcome-pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes duo-bob{to{transform:translateY(-6px) rotate(4deg)}}
+@media(max-width:740px){.expo-open{grid-column:2;justify-self:start}.greet{display:inline-block;margin-top:4px}.hero .wrap{gap:3px}}
+@media(prefers-reduced-motion:reduce){.expo-dialog[open],.duo svg:first-child,.duo svg:nth-child(2){animation:none}}
+
+[hidden]{display:none!important}
+
+:root{background:#fff3f8;--ink:#17171f;--line:#efc7d8;--muted:#51434b;--soft:#ffe4ee}
+.hero{border-bottom:3px solid #17171f;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2363203c%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20d%3D%22M0%200L158%2010M0%200L150%2054M0%200L113%20113M0%200L54%20150M0%200L10%20158M28%202Q19%207%2027%2010Q16%2013%2021%2021Q13%2016%2010%2027Q7%2019%202%2028M55%204Q38%2013%2051%2019Q34%2027%2039%2039Q27%2034%2019%2051Q13%2038%204%2055M83%205Q60%2018%2079%2028Q53%2037%2059%2059Q37%2053%2028%2079Q18%2060%205%2083M111%207Q83%2023%20105%2038Q70%2049%2079%2079Q49%2070%2038%20105Q23%2083%207%20111M142%209Q104%2030%20134%2048Q90%2063%20101%20101Q63%2090%2048%20134Q30%20104%209%20142%22%2F%3E%3C%2Fsvg%3E") left top / 128px 128px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cpath%20transform%3D%22translate%28160%200%29%20scale%28-1%201%29%22%20fill%3D%22none%22%20stroke%3D%22%2363203c%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20d%3D%22M0%200L158%2010M0%200L150%2054M0%200L113%20113M0%200L54%20150M0%200L10%20158M28%202Q19%207%2027%2010Q16%2013%2021%2021Q13%2016%2010%2027Q7%2019%202%2028M55%204Q38%2013%2051%2019Q34%2027%2039%2039Q27%2034%2019%2051Q13%2038%204%2055M83%205Q60%2018%2079%2028Q53%2037%2059%2059Q37%2053%2028%2079Q18%2060%205%2083M111%207Q83%2023%20105%2038Q70%2049%2079%2079Q49%2070%2038%20105Q23%2083%207%20111M142%209Q104%2030%20134%2048Q90%2063%20101%20101Q63%2090%2048%20134Q30%20104%209%20142%22%2F%3E%3C%2Fsvg%3E") right top / 118px 118px no-repeat,linear-gradient(115deg,#fff8fb,#ffb8d2 69%,#ffdceb)}
+.hero h1{color:#17171f;text-shadow:2px 2px white}.hero .wrap{padding-block:25px}
+.greet,.expo-open{background:#ed2542!important;color:white!important;border:2px solid #17171f!important;border-radius:10px;box-shadow:2px 2px #17171f;font-weight:750}
+.greet:hover,.expo-open:hover{background:#ae1531!important}.expo-open{padding:6px 11px}
+.navigator,.board{border:2px solid #17171f;box-shadow:4px 4px #f1a4c5}
+.month-title{color:#fff;background:#1453b8;border:1px solid #17171f}.state{background:#ffdee9;color:#8a173b}
+button[aria-pressed=true]{background:#1453b8;color:white}.link,.reset,.update button{color:#174ca7}
+.expo-dialog{border:3px solid #17171f;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2363203c%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20d%3D%22M0%200L158%2010M0%200L150%2054M0%200L113%20113M0%200L54%20150M0%200L10%20158M28%202Q19%207%2027%2010Q16%2013%2021%2021Q13%2016%2010%2027Q7%2019%202%2028M55%204Q38%2013%2051%2019Q34%2027%2039%2039Q27%2034%2019%2051Q13%2038%204%2055M83%205Q60%2018%2079%2028Q53%2037%2059%2059Q37%2053%2028%2079Q18%2060%205%2083M111%207Q83%2023%20105%2038Q70%2049%2079%2079Q49%2070%2038%20105Q23%2083%207%20111M142%209Q104%2030%20134%2048Q90%2063%20101%20101Q63%2090%2048%20134Q30%20104%209%20142%22%2F%3E%3C%2Fsvg%3E") left top / 120px 120px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cpath%20transform%3D%22translate%28160%200%29%20scale%28-1%201%29%22%20fill%3D%22none%22%20stroke%3D%22%2363203c%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20d%3D%22M0%200L158%2010M0%200L150%2054M0%200L113%20113M0%200L54%20150M0%200L10%20158M28%202Q19%207%2027%2010Q16%2013%2021%2021Q13%2016%2010%2027Q7%2019%202%2028M55%204Q38%2013%2051%2019Q34%2027%2039%2039Q27%2034%2019%2051Q13%2038%204%2055M83%205Q60%2018%2079%2028Q53%2037%2059%2059Q37%2053%2028%2079Q18%2060%205%2083M111%207Q83%2023%20105%2038Q70%2049%2079%2079Q49%2070%2038%20105Q23%2083%207%20111M142%209Q104%2030%20134%2048Q90%2063%20101%20101Q63%2090%2048%20134Q30%20104%209%20142%22%2F%3E%3C%2Fsvg%3E") right top / 116px 116px no-repeat,linear-gradient(135deg,#ffe2ee,#fff7fa);box-shadow:8px 8px #17171f}
+.duo{gap:14px;min-height:122px}.duo svg{width:108px;height:121px;filter:drop-shadow(2px 4px 0 #2b173d3d)}
+.expo-dialog h2{display:inline-block;background:white;border:2px solid #17171f;border-radius:13px;padding:6px 12px;box-shadow:3px 3px #f795ba}
+.dialog-action{background:#1453b8;border:2px solid #17171f;box-shadow:3px 3px #17171f}.dialog-action:hover{background:#0d3983}
+.dialog-copy{background:#fff9fc;border-radius:12px;padding:10px}
+@media(max-width:420px){.duo{gap:10px}.duo svg{width:88px;height:100px}}
+
+.month{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.month-art{width:27px;height:23px;flex:none;display:none;overflow:visible}
+.month[aria-pressed=true] .month-art{display:block;animation:month-pop .32s ease-out both;filter:drop-shadow(0 1px 0 #17171f)}
+@keyframes month-pop{from{transform:scale(.55) rotate(-16deg)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.month[aria-pressed=true] .month-art{animation:none}}
+
+.hero .wrap > div:first-child{flex:0 1 290px}
+.hero h1{font-size:clamp(30px,3.7vw,44px)}
+.hero-talk{display:grid;grid-template-columns:1fr 1fr;flex:1 1 370px;gap:10px;align-self:center;min-width:0}
+.hero .hero-talk p{font-size:14px;line-height:1.55;color:#382333;background:#fffdfd;border:1px solid #d59aaf;border-radius:13px;padding:8px 10px;box-shadow:2px 2px #d7538125}
+.hero-talk strong{display:block;margin-bottom:2px;color:#a01836;font-size:13px}
+.hero-talk p:first-child strong{color:#174ca7}
+@media(max-width:960px){.hero .wrap{flex-wrap:wrap}.hero-talk{order:3;flex:1 0 100%}.hero .wrap > div:first-child{flex:0 1 auto}}
+@media(max-width:740px){.hero-talk{width:100%;margin-top:9px}.hero .spider-guest{top:44px;bottom:auto}.hero .wrap > div:first-child{max-width:100%}}
+@media(max-width:365px){.hero-talk{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
 <div><h1>照護展期一覽</h1><p>輔具・長照・遠距醫療・智慧醫療</p></div>
-<div class="update"><strong>資料更新</strong><time id="sync" role="status">讀取中</time><br><button type="button" id="reload">查看最新資料</button></div>
+<div class="hero-talk" aria-label="角色看展推薦">
+<p><strong>🕷️ 蜘蛛人</strong>想找讓長輩走得更穩、出門更方便的輔具嗎？我陪你找！</p>
+<p><strong>🎀 Hello Kitty</strong>一起看看有哪些新方法，能讓長輩住得舒服，也讓照顧的人輕鬆一點。</p>
+</div>
+<span class="spider-guest" aria-hidden="true">
+<svg viewBox="0 0 116 126" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+<path d="M58 0v20" stroke="#17171f" stroke-width="2" stroke-dasharray="4 3"/>
+<g stroke="#fff" stroke-width="10" stroke-linejoin="round"><path d="M22 41C22 17 41 15 58 15S94 22 94 42c0 15-9 26-19 32l10 5 10-14 8 5-10 22-16 1 2 14 13 6-2 8H70l-12-12-11 12H27l-1-8 13-7 1-14-13 2-13-10 6-9 13 7 8-7C28 68 22 55 22 41Z" fill="#fff"/></g>
+<g stroke="#17171f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+<path d="M41 74 29 80 19 74l-6 8 13 11 16-4m33-14 10 7 10-15 8 4-10 21-16-2" fill="#ed2542"/>
+<path d="m45 91-6 15-13 7 2 8h17l13-14 13 14h18l3-8-13-7-7-15" fill="#1453c7"/>
+<path d="m39 105 9 7-5 9H27q-5-4 0-9zm39 0-10 8 5 8h16q5-4 0-9z" fill="#ed2542"/>
+<path d="M42 73h31l8 24-13 9H48l-13-9z" fill="#1453c7"/>
+<path d="M45 74h25l-1 19-11 9-11-9z" fill="#ed2542"/>
+<path d="M57 82v12m-6-11 6 5 6-5m-6 7-6 4m6-4 6 4" stroke-width="1.5"/>
+<path d="M22 42C22 23 35 15 57 15s37 9 37 27c0 22-16 35-36 37-22-3-36-17-36-37Z" fill="#f22b48"/>
+<path d="M27 42c0-13 10-23 23-24" stroke="#ff9eab" stroke-width="2"/>
+<path d="M58 16v62M40 18l18 29-20 24m38-53L58 47l20 24M23 39l35 8 35-8M24 54l34-7 34 7M31 64l27-17 26 17m-61-36c19 9 50 9 70 0M24 48c19 11 49 11 68 0M30 61c17 10 38 10 55 0" stroke-width="1" opacity=".7"/>
+<path d="M29 35q8 1 26 17-12 13-23 1-6-7-3-18Zm58 0q-8 1-26 17 12 13 23 1 6-7 3-18Z" fill="#fff" stroke-width="4.2"/>
+</g>
+<path d="M102 30v12m-6-6h12M12 24v10m-5-5h10" stroke="#1453c7" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</span>
+<div class="update"><strong>資料更新</strong><time id="sync" role="status">讀取中</time><br><button type="button" id="reload">查看最新資料</button><button type="button" class="greet" id="greet">看展打招呼</button></div>
 </div></header>
 <main class="wrap">
 <nav class="navigator" aria-label="月份"><h2>按月查展</h2><div class="months" id="months"></div></nav>
@@ -50,6 +135,35 @@ h4{font-size:17px;margin:0}.place,.note{font-size:14px;color:var(--muted);margin
 <section id="results" aria-label="查詢結果"></section>
 </div>
 </main>
+<template id="month-art">
+<svg class="month-art" viewBox="0 0 36 29" fill="none" aria-hidden="true"><path d="M17 10C3-2 1 5 2 13c0 8 4 12 15 6m2-9C33-2 35 5 34 13c0 8-4 12-15 6" fill="#f62b51" stroke="#211725" stroke-width="2.3"/><ellipse cx="18" cy="14" rx="5.5" ry="6" fill="#ff90b9" stroke="#211725" stroke-width="2"/><path d="m6 8 4 2m17 0 4-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="month-art" viewBox="0 0 36 29" fill="none" aria-hidden="true"><path d="M3 4q6 0 15 9Q27 4 33 4q4 22-15 22T3 4Z" fill="#ed2542" stroke="#17171f" stroke-width="2"/><path d="M5 8q6 1 12 9Q7 23 5 8Zm26 0q-6 1-12 9 10 6 12-9Z" fill="#fff" stroke="#17171f" stroke-width="2.3" stroke-linejoin="round"/></svg>
+</template>
+<template id="kitty-art"><svg viewBox="0 0 116 126" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+<g stroke="white" stroke-width="11" stroke-linejoin="round"><path d="M21 39 19 20q0-9 8-6l19 10 23-1 19-10q6-3 7 5l1 19q11 12 9 24-2 16-25 22l10 11-5 20-13 7H45l-13-7-5-20 10-11Q12 78 11 62q-1-13 10-23Z" fill="white"/></g>
+<g stroke="#17171f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path d="m42 106-9 8q0 7 15 7l10-5 10 5q15 0 15-7l-9-8" fill="white"/>
+<path d="M37 84q-12 3-12 13 0 7 9 5l12-12m34-6q12 3 12 13 0 7-9 5L71 90" fill="white"/>
+<path d="M42 78h32l12 31q-28 13-56 0z" fill="#ff8fbd"/>
+<path d="m47 85 11 12 11-12" fill="#fff"/>
+<path d="M20 40 18 21q-1-9 7-6l21 10q12-2 24 0l18-11q7-4 8 5l1 21q11 11 9 23-2 23-48 23T10 63q-1-12 10-23Z" fill="white"/>
+<path d="m17 53-12-4m11 10H3m14 6-11 5m93-17 12-4m-11 10h13m-14 6 11 5"/>
+<path d="M36 62h5m34 0h5" stroke="#f694b7" stroke-width="4"/>
+<ellipse cx="40" cy="56" rx="2.1" ry="3.3" fill="#17171f"/><ellipse cx="76" cy="56" rx="2.1" ry="3.3" fill="#17171f"/>
+<ellipse cx="58" cy="64" rx="6" ry="3.7" fill="#fcd84f" stroke-width="2"/>
+<path d="M77 31Q61 13 72 11q9-3 15 10 10-13 17-6 8 10-9 20-8 3-18-4Z" fill="#ed2542"/>
+<ellipse cx="87" cy="27" rx="6.5" ry="6" fill="#ee3555"/>
+<path d="M71 15q4-3 8 2m13 4 5-4" stroke="#ff9ca9" stroke-width="2"/>
+</g></svg></template>
+<dialog class="expo-dialog" id="expo-dialog" aria-labelledby="dialog-title">
+<form method="dialog"><button class="dialog-close" aria-label="關閉" value="close">×</button></form>
+<div class="duo" id="dialog-art" aria-hidden="true"></div>
+<h2 id="dialog-title"></h2>
+<div class="dialog-copy" id="dialog-copy"></div>
+<form method="dialog" id="welcome-action"><button class="dialog-action" value="start">開始看展</button></form>
+<a class="dialog-action" id="official-action" target="_blank" rel="noopener">前往官方展覽頁面</a>
+</dialog>
+
 <script>
 const $ = id => document.getElementById(id);
 const taiwanDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'});
@@ -76,7 +190,13 @@ function buttons(container,choices,className,select) {
 }
 const topicButtons = buttons('topics',[['','全部主題'],...['輔具','長照','遠距醫療','智慧醫療'].map(x=>[x,x])],'chip',value=>topic=value);
 const monthButtons = buttons('months',[['','全部月份'],...months.map(x=>[x,labelMonth(x)]),['pending','待公布']],'month',value=>month=value);
-for (const {value,button} of monthButtons) if (value) button.setAttribute('aria-label',labelMonth(value));
+for (const {value,button} of monthButtons) {
+  if (!months.includes(value)) continue;
+  button.setAttribute('aria-label',labelMonth(value));
+  const bow = Number(value.slice(5)) % 2 === 1;
+  const icon = $('month-art').content.children[bow ? 0 : 1].cloneNode(true);
+  button.append(icon);
+}
 const reset = node('button','清除篩選','reset');
 reset.type = 'button';
 reset.onclick = () => {
@@ -148,7 +268,11 @@ function card(event,today) {
   link.href = event.url;
   link.target = '_blank';
   link.rel = 'noopener';
-  result.append(date,details,link);
+  const open = node('button','看展覽詳情','expo-open');
+  open.type = 'button';
+  open.setAttribute('aria-label','查看 '+event.name);
+  open.onclick = () => typeof expoDialog.showModal === 'function' ? eventDetails(event) : link.click();
+  result.append(date,details,open);
   return result;
 }
 function render() {
@@ -187,6 +311,7 @@ function render() {
 }
 const stamp = new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short',hourCycle:'h23'});
 let checkedAt = initial?.checkedAt;
+const dataUrl = './exhibitions.json';
 function status() {
   const time = $('sync');
   time.textContent = checkedAt ? '上次檢查 '+stamp.format(new Date(checkedAt)) : '尚未取得檢查時間';
@@ -196,7 +321,7 @@ async function refresh(manual = false) {
   const button = $('reload');
   button.disabled = true;
   try {
-    const response = await fetch('./exhibitions.json',{cache:'no-store'});
+    const response = await fetch(dataUrl,{cache:'no-store'});
     if (!response.ok) throw new Error();
     const update = await response.json();
     if (!Array.isArray(update.events) || !update.checkedAt) throw new Error();
@@ -222,6 +347,46 @@ if (location.protocol !== 'file:') {
   refresh();
   setInterval(()=>refresh(),5*60*1000);
 }
+
+const expoDialog = $('expo-dialog');
+function character(name) {
+  const art = name === 'kitty' ? $('kitty-art').content.firstElementChild : document.querySelector('.spider-guest svg');
+  const copy = art.cloneNode(true);
+  copy.setAttribute('aria-hidden','true');
+  return copy;
+}
+function welcome() {
+  $('dialog-art').replaceChildren(character('spider'),character('kitty'));
+  $('dialog-title').textContent = '準備好看展了嗎？';
+  $('dialog-copy').replaceChildren(
+    node('p','蜘蛛人｜今天想去哪裡？先挑個月份，我陪你找！'),
+    node('p','Hello Kitty｜慢慢逛就好。遇到喜歡的展，記得留點時間給自己。')
+  );
+  $('official-action').hidden = true;
+  $('welcome-action').hidden = false;
+  expoDialog.showModal();
+}
+function eventDetails(event) {
+  const kitty = event.topics.some(topic => topic === '輔具' || topic === '長照');
+  $('dialog-art').replaceChildren(character(kitty ? 'kitty' : 'spider'));
+  $('dialog-title').textContent = event.name;
+  $('dialog-copy').replaceChildren(
+    node('p',event.from ? showDate(event.from)+' – '+showDate(event.to) : '展期待主辦單位公布'),
+    node('p',event.city+(event.venue ? '｜'+event.venue : '')),
+    node('p',kitty ? 'Hello Kitty｜逛展也記得留個休息時間，照自己的步調慢慢看。' : '蜘蛛人｜出發前可以先看看官網的開放時間和入場方式喔！')
+  );
+  $('official-action').href = event.url;
+  $('official-action').hidden = false;
+  $('welcome-action').hidden = true;
+  expoDialog.showModal();
+}
+$('greet').addEventListener('click',welcome);
+let firstVisit = true;
+try {
+  firstVisit = sessionStorage.getItem('care-expo-greeting') !== 'seen';
+  sessionStorage.setItem('care-expo-greeting','seen');
+} catch {}
+if (firstVisit && typeof expoDialog.showModal === 'function') welcome();
 </script>
 </body>
 </html>
